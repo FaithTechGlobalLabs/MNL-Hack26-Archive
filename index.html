@@ -35,7 +35,12 @@ a{color:inherit}
 .eyebrow{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
 h1{font:800 clamp(38px,6vw,72px)/1.02 Inter;letter-spacing:-.03em;margin:14px 0 18px;max-width:14ch}
 h1 .br{color:var(--sky)}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:60ch}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:62ch}
+.cycle{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:26px;list-style:none}
+.cycle li{font:600 13px Inter;letter-spacing:.04em;color:var(--dim);padding:7px 12px;border:1px solid var(--line);border-radius:999px}
+.cycle li.done{color:var(--muted);border-color:var(--line-2)}
+.cycle li.now{background:var(--sky);color:var(--ink);border-color:var(--sky)}
+.cycle .arr{border:0;padding:0;color:var(--dim)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--dim)}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .stat{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:140px}
@@ -115,8 +120,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <section class="wrap hero">
   <p class="eyebrow">Hackathon Archive</p>
-  <h1>Built in a day. <span class="br">Open for anyone to continue.</span></h1>
-  <p class="lede">Every project from the FaithTech Metro Manila Hackathon in one place, with its code, live demo and team. If one of them speaks to you, fork it and keep building.</p>
+  <h1>Created in a day. <span class="br">Now we steward it.</span></h1>
+  <p class="lede">Teams at the FaithTech Metro Manila Hackathon lamented what is broken, repented of their part in it, imagined something better and created it. Every project is gathered here with its code, live demo and team, so we can care for it, grow it and put it in the hands of the churches and neighbors it was made to serve.</p>
+  <ol class="cycle" aria-label="The Redemptive Tech Cycle: this archive is the Steward stage">
+    <li class="done">Lament</li><li class="arr" aria-hidden="true">→</li>
+    <li class="done">Repent</li><li class="arr" aria-hidden="true">→</li>
+    <li class="done">Imagine</li><li class="arr" aria-hidden="true">→</li>
+    <li class="done">Create</li><li class="arr" aria-hidden="true">→</li>
+    <li class="now" aria-current="step">Steward</li>
+  </ol>
   <div class="meta" id="eventMeta"></div>
   <div class="stats" id="stats"></div>
 </section>
@@ -141,12 +153,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <section class="contrib" id="contribute">
   <div class="wrap">
-    <h3>Pick up where a team left off</h3>
-    <p>These were built in one day, so every one of them has room to grow. You don't have to have been at the hackathon to help.</p>
+    <h3>Steward what was created</h3>
+    <p>A hackathon project is a seed, not a harvest. Stewarding it means tending it faithfully after the event: fixing what is broken, building what is missing, and walking with the team until it serves real people. You don't have to have been at the hackathon to take part.</p>
     <div class="steps">
-      <div class="step"><b>Choose a project</b><p>Open the repo, read the README and try the live demo if it has one.</p></div>
-      <div class="step"><b>Say hello first</b><p>Open an issue on the repo to tell the team what you'd like to work on, so efforts don't overlap.</p></div>
-      <div class="step"><b>Fork and build</b><p>Fork the repo, follow its setup steps, and send a pull request back to the team.</p></div>
+      <div class="step"><b>Choose a project to tend</b><p>Open the repo, read the README and try the live demo if it has one.</p></div>
+      <div class="step"><b>Come alongside the team</b><p>Open an issue on the repo to tell the team how you'd like to help, so you build with them, not around them.</p></div>
+      <div class="step"><b>Fork, build and give back</b><p>Fork the repo, follow its setup steps, and send your work back to the team as a pull request.</p></div>
       <div class="step"><b>Check the license</b><p>Projects marked <code>! No license</code> need one from the team before others can reuse the code.</p></div>
     </div>
   </div>
