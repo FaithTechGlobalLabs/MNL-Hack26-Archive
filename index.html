@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaithTech Metro Manila Hackathon Archive</title>
+<meta name="description" content="Every project built at the FaithTech Metro Manila Hackathon: repos, live demos and the teams behind them. Pick one up and keep building.">
+<link rel="icon" href="assets/logo-mnl-tile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#050A18; --ink-2:#0c1326; --ink-3:#141d35; --line:#ffffff1f; --line-2:#ffffff33;
+  --paper:#fff; --muted:#ffffffb3; --dim:#ffffff80;
+  --sky:#8FE0FF; --sun:#FFD900; --ok:#7CE3A1; --warn:#FFB36B;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{background:var(--ink);color:var(--paper);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(#ffffff14 1px,transparent 1.2px);background-size:22px 22px;background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+.top img.wm{height:22px;width:auto;display:block}
+.top .mnl{display:flex;align-items:center;gap:12px;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top .mnl img{width:36px;height:36px;border-radius:9px}
+
+/* hero */
+.hero{padding-block:56px 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+h1{font:800 clamp(38px,6vw,72px)/1.02 Inter;letter-spacing:-.03em;margin:14px 0 18px;max-width:14ch}
+h1 .br{color:var(--sky)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--dim)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stat{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:140px}
+.stat b{display:block;font:800 30px/1.1 Inter;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--dim)}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:#050a18e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 0}
+.controls .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:0 16px}
+.search input{flex:1;background:none;border:0;color:var(--paper);font:500 15px Inter;padding:11px 0;outline:none;min-width:0}
+.search:focus-within{border-color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--muted);font:600 13px Inter;padding:9px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--paper);color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+select.chip{padding-right:30px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center}
+select.chip option{background:var(--ink-2);color:var(--paper)}
+.count{font-size:13px;color:var(--dim);margin-left:auto}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;padding-block:32px 56px}
+.card{display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+.shot{position:relative;aspect-ratio:16/10;background:var(--ink-3);overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.shot.phone{background:radial-gradient(120% 90% at 50% 0%,#1c2a4d 0%,var(--ink-3) 70%)}
+.shot.phone img{width:auto;height:92%;margin:4% auto 0;border-radius:14px 14px 0 0;box-shadow:0 10px 40px #0009;object-fit:cover}
+.shot.none{display:grid;place-items:center;text-align:center;padding:20px;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,#ffffff06 12px 24px),var(--ink-3)}
+.shot.none strong{display:block;font:800 26px Inter;letter-spacing:-.02em}
+.shot.none span{font-size:13px;color:var(--dim)}
+.award{position:absolute;top:12px;left:12px;background:var(--sun);color:var(--ink);font:800 12px Inter;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 4px 14px #0006}
+.body{padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.team{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.card h2{font:800 23px/1.15 Inter;letter-spacing:-.02em}
+.challenge{font-size:13px;color:var(--dim)}
+.summary{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:600 12px Inter;padding:4px 9px;border-radius:7px;background:#ffffff12;color:var(--muted)}
+.members{font-size:13px;color:var(--dim)}
+.members b{color:var(--muted);font-weight:600}
+.ready{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--dim);padding-top:12px;border-top:1px dashed var(--line)}
+.ready .y::before{content:"✓ ";color:var(--ok);font-weight:700}
+.ready .n::before{content:"! ";color:var(--warn);font-weight:800}
+.ready .n{color:var(--warn)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 14px Inter;padding:10px 15px;border-radius:11px;border:1px solid var(--line-2)}
+.btn:hover{border-color:var(--paper)}
+.btn.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.primary:hover{background:var(--sky);border-color:var(--sky)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.off{color:var(--dim);border-style:dashed;cursor:default}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:60px 0}
+
+/* contribute */
+.contrib{border-top:1px solid var(--line);padding:56px 0}
+.contrib h3{font:800 clamp(26px,3vw,36px)/1.1 Inter;letter-spacing:-.02em;margin-bottom:10px}
+.contrib > .wrap > p{color:var(--muted);max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font:800 14px Inter;color:var(--sky);margin-bottom:8px}
+.step b{display:block;margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted)}
+.step code{font:500 13px ui-monospace,Consolas,monospace;background:#ffffff14;padding:1px 6px;border-radius:5px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media (max-width:560px){.controls{position:static}.grid{grid-template-columns:1fr}.count{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <img class="wm" src="assets/faithtech-wordmark-white.png" alt="FaithTech" width="409" height="46">
+  <div class="mnl"><span>Metro Manila</span><img src="assets/logo-mnl-tile.png" alt="" width="36" height="36"></div>
+</header>
+
+<section class="wrap hero">
+  <p class="eyebrow">Hackathon Archive</p>
+  <h1>Built in a day. <span class="br">Open for anyone to continue.</span></h1>
+  <p class="lede">Every project from the FaithTech Metro Manila Hackathon in one place, with its code, live demo and team. If one of them speaks to you, fork it and keep building.</p>
+  <div class="meta" id="eventMeta"></div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<nav class="controls" aria-label="Filter projects">
+  <div class="wrap">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search projects, teams, builders, tech…" aria-label="Search projects">
+    </label>
+    <div class="chips">
+      <select class="chip" id="year" aria-label="Hackathon year"></select>
+      <button class="chip" type="button" data-f="award" aria-pressed="false">Award winners</button>
+      <button class="chip" type="button" data-f="demo" aria-pressed="false">Has live demo</button>
+      <select class="chip" id="stack" aria-label="Filter by technology"><option value="">All tech</option></select>
+    </div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</nav>
+
+<main class="wrap grid" id="grid"></main>
+
+<section class="contrib" id="contribute">
+  <div class="wrap">
+    <h3>Pick up where a team left off</h3>
+    <p>These were built in one day, so every one of them has room to grow. You don't have to have been at the hackathon to help.</p>
+    <div class="steps">
+      <div class="step"><b>Choose a project</b><p>Open the repo, read the README and try the live demo if it has one.</p></div>
+      <div class="step"><b>Say hello first</b><p>Open an issue on the repo to tell the team what you'd like to work on, so efforts don't overlap.</p></div>
+      <div class="step"><b>Fork and build</b><p>Fork the repo, follow its setup steps, and send a pull request back to the team.</p></div>
+      <div class="step"><b>Check the license</b><p>Projects marked <code>! No license</code> need one from the team before others can reuse the code.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>FaithTech Metro Manila · Hackathon Archive</span>
+    <span>Missing or wrong details? Ask the organizers to update <code>projects.js</code>.</span>
+  </div>
+</footer>
+
+<script src="projects.js"></script>
+<script>
+(() => {
+  const D = window.HACKATHON_ARCHIVE;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const icon = {
+    gh: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+    fork: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></svg>'
+  };
+
+  const events = [...D.events].sort((a, b) => b.date.localeCompare(a.date));
+  const state = { q: "", year: events[0].id, award: false, demo: false, stack: "" };
+
+  $("#year").innerHTML = events.map((e) => `<option value="${esc(e.id)}">${esc(e.id)}</option>`).join("");
+
+  function inYear() { return D.projects.filter((p) => p.event === state.year); }
+
+  function renderHeader() {
+    const ev = events.find((e) => e.id === state.year);
+    const list = inYear();
+    $("#eventMeta").innerHTML = [ev.name, ev.dateLabel, ev.venue].map((t) => `<span>${esc(t)}</span>`).join("");
+    const builders = list.reduce((n, p) => n + p.members.length, 0);
+    const stats = [[list.length, "projects"], [builders, "builders"], [list.filter((p) => p.demo).length, "live demos"], [list.filter((p) => p.award).length, "awards"]];
+    $("#stats").innerHTML = stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+    const stacks = [...new Set(list.flatMap((p) => p.stack))].sort((a, b) => a.localeCompare(b));
+    if (!stacks.includes(state.stack)) state.stack = "";
+    $("#stack").innerHTML = `<option value="">All tech</option>` + stacks.map((s) => `<option${s === state.stack ? " selected" : ""}>${esc(s)}</option>`).join("");
+  }
+
+  function shot(p) {
+    const badge = p.award ? `<span class="award">★ ${esc(p.award)}</span>` : "";
+    if (!p.shot) {
+      return `<div class="shot none">${badge}<div><strong>${esc(p.project)}</strong><span>${p.demoNote ? esc(p.demoNote) + " · " : ""}Screenshot wanted</span></div></div>`;
+    }
+    const fit = p.shotFit === "phone" ? " phone" : "";
+    return `<div class="shot${fit}">${badge}<img src="${esc(p.shot)}" alt="Screenshot of ${esc(p.project)}" loading="lazy" decoding="async"></div>`;
+  }
+
+  function ready(c) {
+    const item = (ok, yes, no) => `<span class="${ok ? "y" : "n"}">${ok ? yes : no}</span>`;
+    return `<div class="ready" aria-label="Ready for contributors">${
+      item(!!c.license, `${esc(c.license)} license`, "No license")}${
+      item(c.readmeSetup, "Setup guide", "No setup guide")}${
+      item(c.demo, "Live demo", "No live demo")}</div>`;
+  }
+
+  function card(p) {
+    const demo = p.demo
+      ? `<a class="btn" href="${esc(p.demo)}" target="_blank" rel="noopener">${icon.ext} Live demo</a>`
+      : `<span class="btn off">No live demo</span>`;
+    return `<article class="card">
+      ${shot(p)}
+      <div class="body">
+        <div class="team">${esc(p.team)}</div>
+        <h2>${esc(p.project)}</h2>
+        ${p.challenge ? `<div class="challenge">${esc(p.challenge)}</div>` : ""}
+        <p class="summary">${esc(p.summary)}</p>
+        <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+        <p class="members"><b>Builders:</b> ${p.members.map(esc).join(", ")}${p.lead ? ` · <b>Lead:</b> ${esc(p.lead)}` : ""}</p>
+        ${ready(p.checks)}
+        <div class="actions">
+          <a class="btn primary" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon.gh} View code</a>
+          ${demo}
+          <a class="btn" href="${esc(p.repo)}/fork" target="_blank" rel="noopener" title="Fork on GitHub">${icon.fork} Fork</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderGrid() {
+    const q = state.q.trim().toLowerCase();
+    const list = inYear().filter((p) => {
+      if (state.award && !p.award) return false;
+      if (state.demo && !p.demo) return false;
+      if (state.stack && !p.stack.includes(state.stack)) return false;
+      if (!q) return true;
+      return [p.project, p.team, p.lead, p.summary, p.award, p.challenge, ...p.members, ...p.stack].join(" ").toLowerCase().includes(q);
+    }).sort((a, b) => (!!b.award - !!a.award) || a.project.localeCompare(b.project));
+    $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No projects match. Try clearing a filter.</p>`;
+    $("#count").textContent = `${list.length} of ${inYear().length} projects`;
+  }
+
+  $("#q").addEventListener("input", (e) => { state.q = e.target.value; renderGrid(); });
+  $("#year").addEventListener("change", (e) => { state.year = e.target.value; renderHeader(); renderGrid(); });
+  $("#stack").addEventListener("change", (e) => { state.stack = e.target.value; renderGrid(); });
+  document.querySelectorAll(".chip[data-f]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.f; state[k] = !state[k]; b.setAttribute("aria-pressed", state[k]); renderGrid();
+  }));
+
+  renderHeader();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
